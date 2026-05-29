@@ -1,6 +1,6 @@
 import requests
 import json
-from typing import List
+from typing import List, Optional
 
 class ModelProvider:
     def generate(self, messages:str):
@@ -8,7 +8,7 @@ class ModelProvider:
         pass
     
 class OpenRouterProvider(ModelProvider):
-    def __init__(self, api_key:str, model: str):
+    def __init__(self, api_key:str, model: Optional[str] = "openrouter/free" ):
         self.api_key = api_key
         self.model = "openrouter/free"
         self.req_url = "https://openrouter.ai/api/v1/chat/completions"
